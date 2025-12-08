@@ -20,7 +20,7 @@ from backend.core.rule_engine import RuleEngine
 from backend.utils.logger import logger, log_discrepancy_resolved
 
 
-router = APIRouter(prefix="/api", tags=["discrepancies"])
+router = APIRouter(tags=["discrepancies"])
 
 
 class DiscrepancyResponse(BaseModel):

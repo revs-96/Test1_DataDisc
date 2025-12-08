@@ -15,7 +15,7 @@ from backend.db.queries import SourceStagingQueries
 from backend.utils.logger import logger, log_ingestion
 
 
-router = APIRouter(prefix="/api", tags=["ingestion"])
+router = APIRouter(tags=["ingestion"])
 
 
 class SourceRecord(BaseModel):

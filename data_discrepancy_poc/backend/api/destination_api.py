@@ -15,7 +15,7 @@ from backend.db.queries import DestinationQueries
 from backend.utils.logger import logger
 
 
-router = APIRouter(prefix="/api", tags=["destination"])
+router = APIRouter(tags=["destination"])
 
 
 class DestinationRecord(BaseModel):

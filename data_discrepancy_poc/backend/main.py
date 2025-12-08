@@ -81,9 +81,9 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-app.include_router(ingestion_router)
-app.include_router(discrepancy_router)
-app.include_router(destination_router)
+app.include_router(ingestion_router, prefix="/api")
+app.include_router(discrepancy_router, prefix="/api")
+app.include_router(destination_router, prefix="/api")
 
 frontend_path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "frontend")
 
