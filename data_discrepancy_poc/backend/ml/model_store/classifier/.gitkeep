@@ -1,0 +1,2 @@
+# Classifier model files will be stored here after training
+# Run: python -m backend.ml.train_classifier

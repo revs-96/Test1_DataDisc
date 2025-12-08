@@ -1,0 +1,2 @@
+# Embeddings model cache will be stored here
+# The sentence-transformers model will be downloaded on first use

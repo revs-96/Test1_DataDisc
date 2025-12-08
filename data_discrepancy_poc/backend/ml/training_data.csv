@@ -1,0 +1,40 @@
+source_value,dest_value,field_name,source_system,is_discrepancy
+20/05/2024,21/07/2025,Rand Date,source1,1
+Female,Male,Sex,source1,1
+Less RBC,Less RBC,Cause,source1,0
+21/07/2025,21/07/2025,Visit Date,source1,0
+Yes,No,Med Given,source1,1
+21/11/2025,21/11/2025,Rand Date,source1,0
+20/05/2023,20/05/2023,Rand Date,source2,0
+Female,Female,Sex,source2,0
+More RBC,More RBC,Cause,source2,0
+21/06/2025,21/06/2025,Visit Date,source2,0
+Yes,Yes,Med Given,source2,0
+26/11/2025,26/11/2025,Rand Date,source2,0
+John Doe,Jon Doe,Name,source1,1
+Active,Active,Status,source1,0
+Approved,Pending,Status,source1,1
+100mg,100 mg,Dosage,source1,0
+100mg,200mg,Dosage,source1,1
+Dr. Smith,Dr Smith,Doctor,source1,0
+New York,New York City,Location,source1,1
+Male,M,Sex,source1,0
+Female,F,Sex,source2,0
+TRUE,Yes,Active,source1,0
+FALSE,No,Active,source1,0
+TRUE,No,Active,source1,1
+2024-01-15,15/01/2024,Date,source1,0
+2024-01-15,2024-02-15,Date,source1,1
+High,High,Priority,source1,0
+High,Low,Priority,source1,1
+Complete,Completed,Status,source1,0
+In Progress,Pending,Status,source1,1
+,Value,Field,source1,1
+Value,,Field,source1,1
+,,Field,source1,0
+ABC123,ABC123,ID,source1,0
+ABC123,ABC124,ID,source1,1
+test@email.com,test@email.com,Email,source1,0
+test@email.com,different@email.com,Email,source1,1
++1-555-1234,15551234,Phone,source1,0
++1-555-1234,+1-555-5678,Phone,source1,1
