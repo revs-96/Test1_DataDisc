@@ -11,14 +11,17 @@ from typing import Optional
 @dataclass
 class DatabaseConfig:
     """PostgreSQL Database Configuration"""
-    host: str = os.getenv("DB_HOST", "localhost")
-    port: int = int(os.getenv("DB_PORT", "5432"))
-    database: str = os.getenv("DB_NAME", "data_discrepancy_poc")
-    user: str = os.getenv("DB_USER", "postgres")
-    password: str = os.getenv("DB_PASSWORD", "postgres")
+    database_url: str = os.getenv("DATABASE_URL", "")
+    host: str = os.getenv("PGHOST", os.getenv("DB_HOST", "localhost"))
+    port: int = int(os.getenv("PGPORT", os.getenv("DB_PORT", "5432")))
+    database: str = os.getenv("PGDATABASE", os.getenv("DB_NAME", "data_discrepancy_poc"))
+    user: str = os.getenv("PGUSER", os.getenv("DB_USER", "postgres"))
+    password: str = os.getenv("PGPASSWORD", os.getenv("DB_PASSWORD", "postgres"))
     
     @property
     def connection_string(self) -> str:
+        if self.database_url:
+            return self.database_url
         return f"postgresql://{self.user}:{self.password}@{self.host}:{self.port}/{self.database}"
 
 
@@ -46,7 +49,7 @@ class WorkerConfig:
 class APIConfig:
     """API Server Configuration"""
     host: str = os.getenv("API_HOST", "0.0.0.0")
-    port: int = int(os.getenv("API_PORT", "8000"))
+    port: int = int(os.getenv("API_PORT", "5000"))
     debug: bool = os.getenv("DEBUG", "True").lower() == "true"
     cors_origins: list = None
     

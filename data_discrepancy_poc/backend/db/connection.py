@@ -34,15 +34,22 @@ class DatabaseConnection:
             return
         
         try:
-            cls._pool = pool.ThreadedConnectionPool(
-                min_connections,
-                max_connections,
-                host=config.db.host,
-                port=config.db.port,
-                database=config.db.database,
-                user=config.db.user,
-                password=config.db.password
-            )
+            if config.db.database_url:
+                cls._pool = pool.ThreadedConnectionPool(
+                    min_connections,
+                    max_connections,
+                    dsn=config.db.connection_string
+                )
+            else:
+                cls._pool = pool.ThreadedConnectionPool(
+                    min_connections,
+                    max_connections,
+                    host=config.db.host,
+                    port=config.db.port,
+                    database=config.db.database,
+                    user=config.db.user,
+                    password=config.db.password
+                )
             logger.info(f"Database connection pool initialized: {config.db.host}:{config.db.port}/{config.db.database}")
         except Exception as e:
             logger.error(f"Failed to initialize database pool: {e}")

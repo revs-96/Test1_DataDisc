@@ -99,6 +99,33 @@ async def get_open_discrepancies(limit: int = 100):
         )
 
 
+@router.get("/discrepancies/stats", response_model=dict)
+async def get_discrepancy_stats():
+    """
+    Get discrepancy statistics.
+    """
+    try:
+        disc_stats = DiscrepancyQueries.get_stats()
+        feedback_stats = FeedbackQueries.get_stats()
+        
+        return {
+            "success": True,
+            "discrepancies": {
+                "open": disc_stats.get('open_count', 0),
+                "resolved": disc_stats.get('resolved_count', 0),
+                "total": disc_stats.get('total_count', 0)
+            },
+            "feedback": feedback_stats
+        }
+        
+    except Exception as e:
+        logger.error(f"Error fetching stats: {e}")
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail=f"Failed to fetch statistics: {str(e)}"
+        )
+
+
 @router.get("/discrepancies", response_model=dict)
 async def get_discrepancies(
     status_filter: Optional[str] = None,
@@ -269,31 +296,4 @@ async def resolve_discrepancy(request: ResolveRequest):
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
             detail=f"Failed to resolve discrepancy: {str(e)}"
-        )
-
-
-@router.get("/discrepancies/stats", response_model=dict)
-async def get_discrepancy_stats():
-    """
-    Get discrepancy statistics.
-    """
-    try:
-        disc_stats = DiscrepancyQueries.get_stats()
-        feedback_stats = FeedbackQueries.get_stats()
-        
-        return {
-            "success": True,
-            "discrepancies": {
-                "open": disc_stats.get('open_count', 0),
-                "resolved": disc_stats.get('resolved_count', 0),
-                "total": disc_stats.get('total_count', 0)
-            },
-            "feedback": feedback_stats
-        }
-        
-    except Exception as e:
-        logger.error(f"Error fetching stats: {e}")
-        raise HTTPException(
-            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-            detail=f"Failed to fetch statistics: {str(e)}"
         )

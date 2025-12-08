@@ -116,13 +116,13 @@ python -m backend.main
 
 Or using uvicorn directly:
 ```bash
-uvicorn backend.main:app --host 0.0.0.0 --port 8000 --reload
+uvicorn backend.main:app --host 0.0.0.0 --port 5000 --reload
 ```
 
 The application will be available at:
-- **Frontend UI**: http://localhost:8000
-- **API Docs**: http://localhost:8000/docs
-- **Health Check**: http://localhost:8000/health
+- **Frontend UI**: http://localhost:5000
+- **API Docs**: http://localhost:5000/docs
+- **Health Check**: http://localhost:5000/health
 
 ## API Endpoints
 
@@ -150,7 +150,7 @@ The application will be available at:
 ### Ingest Source Data
 
 ```bash
-curl -X POST "http://localhost:8000/api/ingest" \
+curl -X POST "http://localhost:5000/api/ingest" \
   -H "Content-Type: application/json" \
   -d '{
     "records": [
@@ -167,13 +167,13 @@ curl -X POST "http://localhost:8000/api/ingest" \
 ### Get Open Discrepancies
 
 ```bash
-curl "http://localhost:8000/api/discrepancies/open"
+curl "http://localhost:5000/api/discrepancies/open"
 ```
 
 ### Resolve a Discrepancy
 
 ```bash
-curl -X POST "http://localhost:8000/api/discrepancies/resolve" \
+curl -X POST "http://localhost:5000/api/discrepancies/resolve" \
   -H "Content-Type: application/json" \
   -d '{
     "discrepancy_id": 1,
@@ -270,7 +270,7 @@ batch_size: int = 50                  # Records per batch
 
 # API Settings
 host: str = "0.0.0.0"
-port: int = 8000
+port: int = 5000
 debug: bool = True
 ```
 
